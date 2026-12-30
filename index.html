@@ -13,30 +13,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-
 </head>
 
 <body>
 
     <!-- ANIMATED BACKGROUND -->
-
     <div class="background-animation"></div>
-
     <div class="stars" id="stars"></div>
-
     <div class="lightning" id="lightning"></div>
 
     <!-- FIREWORKS -->
-
     <canvas id="fireworks"></canvas>
 
     <!-- CONFETTI -->
-
     <div id="confetti"></div>
 
 
     <!-- FIRST SCREEN -->
-
     <section class="screen welcome-screen active" id="welcomeScreen">
 
         <div class="welcome-box">
@@ -57,24 +50,28 @@
 
             <div class="input-container">
 
-                <label for="visitorName">
-                    FIRST, WHAT IS YOUR NAME?
-                </label>
+                <form id="nameForm">
 
-                <input
-                    type="text"
-                    id="visitorName"
-                    placeholder="Enter your first name"
-                    maxlength="30"
-                    autocomplete="given-name"
-                >
+                    <label for="visitorName">
+                        FIRST, WHAT IS YOUR NAME?
+                    </label>
 
-                <p id="errorMessage"></p>
+                    <input
+                        type="text"
+                        id="visitorName"
+                        placeholder="Enter your first name"
+                        maxlength="30"
+                        autocomplete="given-name"
+                        required
+                    >
 
-                <button id="revealButton">
-                    REVEAL MY NEW YEAR WISH
-                    <span>✦</span>
-                </button>
+                    <p id="errorMessage" role="alert"></p>
+
+                    <button type="submit" id="revealButton" class="reveal-button">
+                        REVEAL MY NEW YEAR WISH ✦
+                    </button>
+
+                </form>
 
             </div>
 
@@ -88,16 +85,11 @@
 
 
     <!-- SECOND SCREEN -->
-
     <section class="screen celebration-screen" id="celebrationScreen">
 
         <div class="celebration-box">
 
-            <p class="brand">PHILIPS<span>.</span></p>
-
-            <p class="visitor-greeting" id="visitorGreeting">
-                 YOUR NAME,
-            </p>
+            <p class="visitor-greeting" id="visitorGreeting"></p>
 
             <p class="heading">
                 PHILIPS WISHES YOU
@@ -132,7 +124,7 @@
                 WITH LOVE, PHILIPS.
             </p>
 
-            <button id="againButton">
+            <button type="button" id="againButton">
                 ANOTHER SURPRISE? ✨
             </button>
 
@@ -141,18 +133,20 @@
     </section>
 
 
-    <!-- SOUND BUTTON -->
-
+    <!-- FIREWORKS SOUND -->
     <audio id="fireworksSound" loop preload="auto">
-    <source src="sound/freesound_community-fireworks-close-29630.mp3" type="audio/mpeg">
+        <source src="sound/freesound_community-fireworks-close-29630.mp3" type="audio/mpeg">
     </audio>
 
-    <button id="soundButton" class="sound-button">
-    🔊 SOUND ON
+
+    <!-- SOUND CONTROL -->
+    <button type="button" id="soundButton" class="sound-button">
+        🔊 SOUND ON
     </button>
 
+
+    <!-- JAVASCRIPT -->
     <script src="js/script.js"></script>
 
 </body>
-
 </html>
