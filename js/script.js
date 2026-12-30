@@ -13,7 +13,6 @@ function initializeNewYearExperience() {
 
     const nameForm = document.getElementById("nameForm");
     const visitorName = document.getElementById("visitorName");
-    const revealButton = document.getElementById("revealButton");
 
     const visitorGreeting = document.getElementById("visitorGreeting");
 
@@ -27,7 +26,7 @@ function initializeNewYearExperience() {
 
     const fireworksSound = document.getElementById("fireworksSound");
 
-    // Check that the important HTML elements exist
+    // Check required HTML elements
     if (
         !welcomeScreen ||
         !celebrationScreen ||
@@ -196,6 +195,7 @@ function initializeNewYearExperience() {
     let soundEnabled = true;
 
     let lightningTimer;
+    let soundStopTimer;
 
 
     // ==========================================
@@ -217,7 +217,6 @@ function initializeNewYearExperience() {
             visitorName.focus();
 
             return;
-
         }
 
         // Validate the name
@@ -227,7 +226,6 @@ function initializeNewYearExperience() {
             visitorName.focus();
 
             return;
-
         }
 
         // Get the first letter of the name
@@ -242,41 +240,33 @@ function initializeNewYearExperience() {
             visitorName.focus();
 
             return;
-
         }
 
-        // ======================================
-        // DISPLAY NAME ON THE SECOND SCREEN
-        // ======================================
-
+        // Display visitor's name
         visitorGreeting.textContent = name.toLocaleUpperCase() + ",";
 
-        // Make sure the name is visible
         visitorGreeting.style.display = "block";
         visitorGreeting.style.visibility = "visible";
         visitorGreeting.style.opacity = "1";
 
-        // Display the correct greeting
+        // Display personalized greeting
         wishTitle.textContent = selectedWish.title;
         wishMessage.textContent = selectedWish.message;
 
         // Clear error message
         errorMessage.textContent = "";
 
-        // ======================================
-        // SWITCH TO CELEBRATION SCREEN
-        // ======================================
-
+        // Switch screens
         welcomeScreen.classList.remove("active");
         celebrationScreen.classList.add("active");
 
-        // Start celebration effects
+        // Start celebration
         startCelebration();
 
     }
 
 
-    // Submit the form when the button is clicked
+    // Submit form when button is clicked
     nameForm.addEventListener("submit", revealWish);
 
 
@@ -472,13 +462,11 @@ function initializeNewYearExperience() {
 
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-
         if (celebrationActive && Math.random() < 0.09 && fireworks.length < 12) {
 
             fireworks.push(new Firework());
 
         }
-
 
         for (let i = fireworks.length - 1; i >= 0; i--) {
 
@@ -494,7 +482,6 @@ function initializeNewYearExperience() {
             }
 
         }
-
 
         for (let i = particles.length - 1; i >= 0; i--) {
 
@@ -573,7 +560,6 @@ function initializeNewYearExperience() {
             "orange"
         ];
 
-
         for (let i = 0; i < 150; i++) {
 
             const piece = document.createElement("div");
@@ -603,17 +589,37 @@ function initializeNewYearExperience() {
 
 
     // ==========================================
-    // 12. CONTINUOUS FIREWORKS SOUND
+    // 12. FIREWORKS SOUND - 15 SECONDS ONLY
     // ==========================================
 
     function startFireworksSound() {
 
         if (!soundEnabled || !fireworksSound) return;
 
-        fireworksSound.loop = true;
+        // Clear any previous sound timer
+        clearTimeout(soundStopTimer);
+
+        // Start sound from the beginning
+        fireworksSound.pause();
+        fireworksSound.currentTime = 0;
+
+        // Disable looping
+        fireworksSound.loop = false;
+
+        // Set sound volume
         fireworksSound.volume = 0.7;
 
-        fireworksSound.play().catch(function(error) {
+        // Play fireworks sound
+        fireworksSound.play().then(function() {
+
+            // Stop sound automatically after 15 seconds
+            soundStopTimer = setTimeout(function() {
+
+                stopFireworksSound();
+
+            }, 15000);
+
+        }).catch(function(error) {
 
             console.log("Sound playback could not start:", error);
 
@@ -626,7 +632,12 @@ function initializeNewYearExperience() {
 
         if (!fireworksSound) return;
 
+        // Cancel the countdown
+        clearTimeout(soundStopTimer);
+
+        // Stop the sound
         fireworksSound.pause();
+
         fireworksSound.currentTime = 0;
 
     }
@@ -644,8 +655,8 @@ function initializeNewYearExperience() {
 
         createConfetti();
 
+        // Play fireworks sound for 15 seconds
         startFireworksSound();
-
 
         // Opening fireworks burst
         for (let i = 0; i < 8; i++) {
@@ -653,7 +664,9 @@ function initializeNewYearExperience() {
             setTimeout(function() {
 
                 if (celebrationActive) {
+
                     fireworks.push(new Firework());
+
                 }
 
             }, i * 300);
@@ -677,10 +690,12 @@ function initializeNewYearExperience() {
 
             if (soundEnabled && celebrationActive) {
 
+                // Turning sound on starts a fresh 15-second playback
                 startFireworksSound();
 
             } else {
 
+                // Turning sound off stops playback immediately
                 stopFireworksSound();
 
             }
@@ -740,15 +755,14 @@ function initializeNewYearExperience() {
 
             celebrationActive = false;
 
+            // Stop sound and lightning
             stopFireworksSound();
 
             clearTimeout(lightningTimer);
 
-
             // Return to first screen
             celebrationScreen.classList.remove("active");
             welcomeScreen.classList.add("active");
-
 
             // Clear previous visitor information
             visitorName.value = "";
@@ -763,18 +777,20 @@ function initializeNewYearExperience() {
 
             errorMessage.textContent = "";
 
-
-            // Clear fireworks and confetti
+            // Clear fireworks and particles
             fireworks = [];
             particles = [];
 
+            // Clear confetti
             const confettiContainer = document.getElementById("confetti");
 
             if (confettiContainer) {
+
                 confettiContainer.innerHTML = "";
+
             }
 
-
+            // Reset sound button text
             if (soundButton) {
 
                 soundButton.textContent = soundEnabled
