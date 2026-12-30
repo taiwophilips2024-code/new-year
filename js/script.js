@@ -1,265 +1,202 @@
-/* ==========================================
-   PHILIPS NEW YEAR EXPERIENCE
-========================================== */
-
-
 // ==========================================
-// 1. WEBSITE ELEMENTS
+// PHILIPS NEW YEAR CELEBRATION WEBSITE
 // ==========================================
 
+
+// 1. GET HTML ELEMENTS
 const welcomeScreen = document.getElementById("welcomeScreen");
-
 const celebrationScreen = document.getElementById("celebrationScreen");
 
-const visitorName = document.getElementById("visitorName");
-
+const nameInput = document.getElementById("nameInput");
 const revealButton = document.getElementById("revealButton");
 
 const visitorGreeting = document.getElementById("visitorGreeting");
-
 const wishTitle = document.getElementById("wishTitle");
-
 const wishMessage = document.getElementById("wishMessage");
 
-const errorMessage = document.getElementById("errorMessage");
-
-const againButton = document.getElementById("againButton");
-
+const replayButton = document.getElementById("replayButton");
 const soundButton = document.getElementById("soundButton");
 
+const fireworksCanvas = document.getElementById("fireworksCanvas");
+const ctx = fireworksCanvas.getContext("2d");
 
-// ==========================================
-// 2. 26 PERSONALIZED NEW YEAR WISHES
-// ==========================================
+const fireworksSound = document.getElementById("fireworksSound");
 
+
+// 2. PERSONALIZED WISHES FOR A-Z
 const wishes = {
 
     A: {
-        title: "YOUR YEAR OF ABUNDANCE",
-        message: "May this year open extraordinary doors for you. May abundance, divine favour and beautiful opportunities locate you. May everything you lay your hands upon prosper, and may your greatest expectations become testimonies."
+        title: "A Year of Amazing Opportunities",
+        greeting: "A new year of amazing possibilities awaits you!",
+        message: "May this year bring you abundant opportunities, remarkable achievements, divine favour and beautiful experiences. Keep believing in yourself. Your best chapters are still ahead!"
     },
 
     B: {
-        title: "YOUR YEAR OF BREAKTHROUGHS",
-        message: "May every limitation become a stepping stone to greatness. May you experience breakthroughs in your academics, career, finances and personal life. This year, may good news become your daily experience."
+        title: "Brighter Days Ahead",
+        greeting: "Brighter days and greater blessings await you!",
+        message: "May your days be filled with happiness, peace, success and unforgettable moments. May every effort you make produce wonderful results."
     },
 
     C: {
-        title: "YOUR YEAR OF CELEBRATION",
-        message: "May this year give you countless reasons to celebrate. May happiness fill your home, peace surround your heart and success follow your efforts. May your story become one worth telling."
+        title: "Crowned With Success",
+        greeting: "This year is another opportunity to conquer!",
+        message: "May courage guide your decisions, wisdom direct your steps and success accompany your efforts. May you accomplish things you once thought impossible."
     },
 
     D: {
-        title: "YOUR YEAR OF DISTINCTION",
-        message: "May you stand out wherever you find yourself. May excellence distinguish you, wisdom guide your decisions and greatness announce your presence. May this year bring achievements beyond your imagination."
+        title: "Dreams Becoming Reality",
+        greeting: "Dream big because beautiful things are ahead!",
+        message: "May your dreams find expression this year. May you receive the strength to pursue your goals and the grace to celebrate every milestone."
     },
 
     E: {
-        title: "YOUR YEAR OF EXCELLENCE",
-        message: "May excellence become your identity this year. May your efforts produce outstanding results, your dreams receive wings and your opportunities exceed your expectations. May you shine in everything you do."
+        title: "Excellence All The Way",
+        greeting: "Excellence and extraordinary achievements await you!",
+        message: "May this year distinguish you for greatness. May your hard work be rewarded, your talents find expression and your journey become a testimony."
     },
 
     F: {
-        title: "YOUR YEAR OF FAVOUR",
-        message: "May you enjoy uncommon favour this year. May the right people, opportunities and blessings locate you. May doors open effortlessly, and may you experience kindness and goodness in unexpected places."
+        title: "Favour And Fulfilment",
+        greeting: "Favour will speak for you this year!",
+        message: "May you experience uncommon favour, fulfilment and progress. May the right opportunities locate you and may every new beginning bring something beautiful."
     },
 
     G: {
-        title: "YOUR YEAR OF GREATNESS",
-        message: "May greatness find expression in your life. May your talents create opportunities, your hard work produce results and your dreams become achievements. May this year take you to remarkable heights."
+        title: "Greater Things Ahead",
+        greeting: "Get ready for greater things!",
+        message: "May this year exceed your expectations. May you grow in wisdom, experience meaningful progress and find reasons to be grateful every day."
     },
 
     H: {
-        title: "YOUR YEAR OF HARVEST",
-        message: "May this year bring a beautiful harvest of all your good efforts. May your patience be rewarded, your sacrifices produce results and your expectations become testimonies. Your season of celebration is here."
+        title: "Hope, Happiness And Honour",
+        greeting: "Here comes another year of beautiful possibilities!",
+        message: "May hope remain alive in your heart. May happiness fill your days and may your efforts bring honour and outstanding achievements."
     },
 
     I: {
-        title: "YOUR YEAR OF IMPACT",
-        message: "May your life make meaningful impact this year. May you become a blessing to others, an inspiration to many and a source of positive change wherever you find yourself."
+        title: "Impact And Inspiration",
+        greeting: "Imagine greater things and make them happen!",
+        message: "May your life make a positive impact this year. May you inspire others, discover new possibilities and become better in everything you do."
     },
 
     J: {
-        title: "YOUR YEAR OF JOY",
-        message: "May genuine joy fill your days. May laughter replace worries, peace replace uncertainty and beautiful memories fill your year. May happiness become a constant visitor in your life."
+        title: "Joy Without Limits",
+        greeting: "Joy and wonderful surprises await you!",
+        message: "May laughter never be far from you. May your year be filled with good news, beautiful memories, genuine friendships and remarkable achievements."
     },
 
     K: {
-        title: "YOUR YEAR OF KNOWLEDGE",
-        message: "May wisdom, understanding and knowledge increase in your life. May every experience make you better, every opportunity teach you something valuable and every decision move you closer to greatness."
+        title: "Kingdom Of Possibilities",
+        greeting: "Keep moving because greatness is ahead!",
+        message: "May you discover opportunities in unexpected places. May your determination remain strong and may your journey be filled with progress and fulfilment."
     },
 
     L: {
-        title: "YOUR YEAR OF LIFTING",
-        message: "May you experience remarkable lifting this year. May your efforts be recognised, your abilities celebrated and your progress become undeniable. May you rise beyond every limitation."
+        title: "Limitless Possibilities",
+        greeting: "Let this year be your year of progress!",
+        message: "May nothing discourage you from pursuing your dreams. May your confidence grow, your efforts yield results and your future become brighter."
     },
 
     M: {
-        title: "YOUR YEAR OF MANIFESTATION",
-        message: "May the beautiful dreams you have carried begin to manifest. May your plans receive direction, your vision become clearer and your aspirations turn into tangible achievements."
+        title: "More Reasons To Celebrate",
+        greeting: "More blessings, more progress and more happiness!",
+        message: "May this year bring you meaningful accomplishments, wonderful relationships and unforgettable experiences. May every month give you something to celebrate."
     },
 
     N: {
-        title: "YOUR YEAR OF NEW POSSIBILITIES",
-        message: "May this year introduce you to opportunities you never imagined. May new beginnings bring beautiful experiences, meaningful connections and remarkable achievements into your life."
+        title: "New Beginnings, New Victories",
+        greeting: "New year, new opportunities, new victories!",
+        message: "May you embrace every new beginning with courage. May your steps lead to progress and may your year be filled with exciting achievements."
     },
 
     O: {
-        title: "YOUR YEAR OF OPEN DOORS",
-        message: "May doors of opportunities, favour and advancement open for you. May you never lack the courage to pursue your dreams or the wisdom to recognise opportunities when they come."
+        title: "Outstanding Achievements",
+        greeting: "Outstanding things are waiting for you!",
+        message: "May you stand out for excellence, integrity and positive impact. May your hard work open doors and bring you closer to your dreams."
     },
 
     P: {
-        title: "YOUR YEAR OF PROSPERITY",
-        message: "May prosperity surround every area of your life. May your work flourish, your plans succeed and your efforts produce meaningful results. May you enjoy peace, progress and abundance."
+        title: "Purpose And Progress",
+        greeting: "Progress will be part of your story this year!",
+        message: "May you discover greater purpose, make meaningful progress and achieve remarkable things. May every step you take bring you closer to your aspirations."
     },
 
     Q: {
-        title: "YOUR YEAR OF QUALITY",
-        message: "May everything connected to you reflect quality and excellence. May you enjoy quality relationships, meaningful opportunities, outstanding achievements and beautiful experiences throughout the year."
+        title: "Quality Of Life",
+        greeting: "Quality experiences and beautiful moments await!",
+        message: "May this year bring you peace, wisdom, happiness and fulfilment. May you enjoy meaningful relationships and opportunities that make life better."
     },
 
     R: {
-        title: "YOUR YEAR OF REMARKABLE RESULTS",
-        message: "May this year reward your determination with remarkable results. May your efforts never be wasted, your goals become achievable and your journey be filled with progress and fulfilment."
+        title: "Rise And Radiate",
+        greeting: "Rise higher and keep shining!",
+        message: "May you overcome challenges, discover your strengths and achieve greater heights. May your journey inspire others and give you countless reasons to smile."
     },
 
     S: {
-        title: "YOUR YEAR OF SUCCESS",
-        message: "May success accompany you throughout this year. May your aspirations receive attention, your hard work yield results and your life become a beautiful reflection of progress and achievement."
+        title: "Success And Significance",
+        greeting: "Success stories will follow your efforts!",
+        message: "May your dedication produce excellent results. May you experience personal growth, meaningful achievements and opportunities that move your life forward."
     },
 
     T: {
-        title: "YOUR YEAR OF TESTIMONIES",
-        message: "May your days be filled with beautiful testimonies. May what once seemed impossible become possible, and may you have countless reasons to appreciate God for His goodness."
+        title: "Triumph And Testimonies",
+        greeting: "This year will give you beautiful reasons to celebrate!",
+        message: "May your journey be filled with victories, answered prayers and wonderful testimonies. May every challenge become an opportunity to learn and grow."
     },
 
     U: {
-        title: "YOUR YEAR OF UNCOMMON FAVOUR",
-        message: "May uncommon favour distinguish you this year. May opportunities meet preparation in your life, may helpers locate you and may your journey be filled with extraordinary blessings."
+        title: "Uncommon Blessings",
+        greeting: "Uncommon opportunities are ahead of you!",
+        message: "May you experience unexpected blessings, meaningful connections and remarkable progress. May this year bring out the very best in you."
     },
 
     V: {
-        title: "YOUR YEAR OF VICTORY",
-        message: "May victory be your experience in every worthwhile pursuit. May challenges become opportunities for growth, may courage strengthen you and may you finish this year with beautiful achievements."
+        title: "Victory And Visibility",
+        greeting: "Victory is part of the journey ahead!",
+        message: "May your efforts receive recognition and your talents create opportunities. May you experience growth, confidence and success in every important area of life."
     },
 
     W: {
-        title: "YOUR YEAR OF WONDERS",
-        message: "May wonderful things happen in your life this year. May unexpected blessings bring smiles to your face and may every season introduce you to something beautiful."
+        title: "Wonderful Things Await",
+        greeting: "Wonderful things are coming your way!",
+        message: "May your year be filled with happiness, peace, progress and unforgettable memories. May every day bring you closer to the life you desire."
     },
 
     X: {
-        title: "YOUR YEAR OF EXTRAORDINARY POSSIBILITIES",
-        message: "May this year be filled with extraordinary possibilities. May you discover new strengths, explore new opportunities and accomplish things you once considered beyond your reach."
+        title: "Xtraordinary Experiences",
+        greeting: "Expect extraordinary experiences this year!",
+        message: "May this year be different in the most beautiful ways. May you discover new opportunities, achieve meaningful goals and experience genuine happiness."
     },
 
     Y: {
-        title: "YOUR YEAR OF YES",
-        message: "May this year bring positive answers to your sincere prayers. May opportunities say yes to your preparation, may your dreams receive support and may your expectations become beautiful realities."
+        title: "Your Year Of Greatness",
+        greeting: "Your time to shine is here!",
+        message: "May this year bring you closer to your dreams. May you grow, succeed, inspire others and enjoy every beautiful moment along the way."
     },
 
     Z: {
-        title: "YOUR YEAR OF ZEAL AND ZENITH",
-        message: "May your passion remain alive and your determination remain strong. May you reach new heights, accomplish remarkable things and finish this year stronger, wiser and better than ever."
+        title: "Zero Limits, Endless Possibilities",
+        greeting: "Zoom into a year of greatness!",
+        message: "May you approach this year with confidence and determination. May your journey be filled with exciting opportunities, remarkable achievements and lasting happiness."
     }
 
 };
 
 
-// ==========================================
-// 3. GENERATE PERSONALIZED WISH
-// ==========================================
-
-function revealWish() {
-
-    const name = visitorName.value.trim();
-
-    if (name === "") {
-
-        errorMessage.textContent = "Please enter your first name!";
-
-        visitorName.focus();
-
-        return;
-
-    }
-
-    if (!/^[\p{L}][\p{L}\s'-]*$/u.test(name)) {
-
-        errorMessage.textContent = "Please enter a valid first name.";
-
-        visitorName.focus();
-
-        return;
-
-    }
-
-    const firstLetter = name[0].toLocaleUpperCase();
-
-    const selectedWish = wishes[firstLetter];
-
-    visitorGreeting.textContent =
-    name.toLocaleUpperCase() + ",";
-
-    wishTitle.textContent = selectedWish.title;
-
-    wishMessage.textContent = selectedWish.message;
-
-    welcomeScreen.classList.remove("active");
-
-    setTimeout(() => {
-
-        celebrationScreen.classList.add("active");
-
-        startCelebration();
-
-    }, 700);
-
-}
-
-
-revealButton.addEventListener("click", revealWish);
-
-
-visitorName.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-
-        revealWish();
-
-    }
-
-});
-
-
-const canvas = document.getElementById("fireworks");
-
-const ctx = canvas.getContext("2d");
-
+// 3. FIREWORKS SETTINGS
 let fireworks = [];
-
 let particles = [];
 
-let animationRunning = true;
-
 let celebrationActive = false;
+let soundEnabled = true;
 
 
+// Resize canvas
 function resizeCanvas() {
-
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = window.innerWidth * ratio;
-
-    canvas.height = window.innerHeight * ratio;
-
-    canvas.style.width = window.innerWidth + "px";
-
-    canvas.style.height = window.innerHeight + "px";
-
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
+    fireworksCanvas.width = window.innerWidth;
+    fireworksCanvas.height = window.innerHeight;
 }
 
 resizeCanvas();
@@ -267,48 +204,51 @@ resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
 
-const fireworkColours = [
-
-    "#FFD700",
-    "#FF0000",
-    "#00FFFF",
-    "#FF00FF",
-    "#FFFFFF",
-    "#00FF00",
-    "#FF8C00",
-    "#9400D3"
-
-];
-
-
+// 4. FIREWORKS CLASS
 class Firework {
 
     constructor() {
 
-        this.x = Math.random() * window.innerWidth;
+        this.x = Math.random() * fireworksCanvas.width;
+        this.y = fireworksCanvas.height;
 
-        this.y = window.innerHeight;
+        this.targetY = Math.random() * fireworksCanvas.height * 0.5;
 
-        this.targetY = Math.random() * window.innerHeight * 0.55 + 40;
+        this.speed = 4 + Math.random() * 4;
 
-        this.speed = 5 + Math.random() * 4;
+        this.exploded = false;
 
-        this.colour = fireworkColours[
-            Math.floor(Math.random() * fireworkColours.length)
-        ];
+        this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
 
     }
 
 
     update() {
 
-        this.y -= this.speed;
+        if (!this.exploded) {
 
-        if (this.y <= this.targetY) {
+            this.y -= this.speed;
 
-            this.exploded = true;
+            if (this.y <= this.targetY) {
 
-            explode(this.x, this.y, this.colour);
+                this.explode();
+
+                this.exploded = true;
+
+            }
+
+        }
+
+    }
+
+
+    explode() {
+
+        for (let i = 0; i < 70; i++) {
+
+            particles.push(
+                new Particle(this.x, this.y, this.color)
+            );
 
         }
 
@@ -317,44 +257,42 @@ class Firework {
 
     draw() {
 
-        ctx.beginPath();
+        if (!this.exploded) {
 
-        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+            ctx.beginPath();
 
-        ctx.fillStyle = this.colour;
+            ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
 
-        ctx.shadowBlur = 15;
+            ctx.fillStyle = this.color;
 
-        ctx.shadowColor = this.colour;
+            ctx.fill();
 
-        ctx.fill();
-
-        ctx.shadowBlur = 0;
+        }
 
     }
 
 }
 
 
+// 5. PARTICLE CLASS
 class Particle {
 
-    constructor(x, y, colour) {
+    constructor(x, y, color) {
 
         this.x = x;
-
         this.y = y;
 
-        const angle = Math.random() * Math.PI * 2;
+        this.color = color;
 
-        const speed = Math.random() * 6 + 1;
+        this.angle = Math.random() * Math.PI * 2;
 
-        this.vx = Math.cos(angle) * speed;
-
-        this.vy = Math.sin(angle) * speed;
-
-        this.colour = colour;
+        this.speed = Math.random() * 6 + 1;
 
         this.alpha = 1;
+
+        this.gravity = 0.04;
+
+        this.friction = 0.96;
 
         this.size = Math.random() * 3 + 1;
 
@@ -363,15 +301,13 @@ class Particle {
 
     update() {
 
-        this.x += this.vx;
+        this.speed *= this.friction;
 
-        this.y += this.vy;
+        this.x += Math.cos(this.angle) * this.speed;
 
-        this.vy += 0.04;
+        this.y += Math.sin(this.angle) * this.speed;
 
-        this.vx *= 0.985;
-
-        this.vy *= 0.985;
+        this.y += this.gravity;
 
         this.alpha -= 0.012;
 
@@ -382,17 +318,13 @@ class Particle {
 
         ctx.save();
 
-        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.globalAlpha = this.alpha;
 
         ctx.beginPath();
 
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
 
-        ctx.fillStyle = this.colour;
-
-        ctx.shadowBlur = 12;
-
-        ctx.shadowColor = this.colour;
+        ctx.fillStyle = this.color;
 
         ctx.fill();
 
@@ -403,29 +335,24 @@ class Particle {
 }
 
 
-function explode(x, y, colour) {
-
-    for (let i = 0; i < 100; i++) {
-
-        particles.push(new Particle(x, y, colour));
-
-    }
-
-}
-
-
+// 6. FIREWORKS ANIMATION
 function animateFireworks() {
 
-    if (!animationRunning) return;
+    ctx.clearRect(
+        0,
+        0,
+        fireworksCanvas.width,
+        fireworksCanvas.height
+    );
 
-    requestAnimationFrame(animateFireworks);
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (celebrationActive) {
 
+        if (Math.random() < 0.04) {
 
-    if (celebrationActive && Math.random() < 0.09 && fireworks.length < 12) {
+            fireworks.push(new Firework());
 
-        fireworks.push(new Firework());
+        }
 
     }
 
@@ -459,192 +386,132 @@ function animateFireworks() {
 
     });
 
-}
 
+    requestAnimationFrame(animateFireworks);
+
+}
 
 animateFireworks();
 
 
-// ==========================================
-// 5. LIGHTNING
-// ==========================================
+// 7. CONTINUOUS FIREWORKS SOUND
+function startFireworksSound() {
 
-let lightningTimer;
+    if (!soundEnabled) return;
+
+    fireworksSound.volume = 0.7;
+
+    fireworksSound.play().catch(() => {
+
+        console.log("Sound playback requires user interaction.");
+
+    });
+
+}
 
 
+function stopFireworksSound() {
+
+    fireworksSound.pause();
+
+    fireworksSound.currentTime = 0;
+
+}
+
+
+// Sound button
+soundButton.addEventListener("click", function() {
+
+    soundEnabled = !soundEnabled;
+
+
+    if (soundEnabled && celebrationActive) {
+
+        startFireworksSound();
+
+    } else {
+
+        fireworksSound.pause();
+
+    }
+
+
+    soundButton.textContent = soundEnabled
+        ? "🔊 SOUND ON"
+        : "🔇 SOUND OFF";
+
+});
+
+
+// 8. LIGHTNING EFFECT
 function startLightning() {
 
-    clearTimeout(lightningTimer);
+    const lightning = document.querySelector(".lightning");
+
+    if (!lightning) return;
+
 
     function flash() {
 
         if (!celebrationActive) return;
 
-        const lightning = document.getElementById("lightning");
-
-        lightning.classList.remove("flash");
-
-        void lightning.offsetWidth;
 
         lightning.classList.add("flash");
 
-        lightningTimer = setTimeout(
-
-            flash,
-
-            Math.random() * 6000 + 5000
-
-        );
-
-    }
-
-    lightningTimer = setTimeout(flash, 2000);
-
-}
-
-
-// ==========================================
-// 6. CONFETTI
-// ==========================================
-
-function createConfetti() {
-
-    const container = document.getElementById("confetti");
-
-    const colours = [
-
-        "gold",
-        "red",
-        "blue",
-        "white",
-        "purple",
-        "lime",
-        "orange"
-
-    ];
-
-
-    for (let i = 0; i < 150; i++) {
-
-        const piece = document.createElement("div");
-
-        piece.className = "confetti-piece";
-
-        piece.style.left = Math.random() * 100 + "%";
-
-        piece.style.backgroundColor =
-            colours[Math.floor(Math.random() * colours.length)];
-
-        piece.style.animationDuration =
-            Math.random() * 4 + 3 + "s";
-
-        piece.style.animationDelay =
-            Math.random() * 3 + "s";
-
-        container.appendChild(piece);
 
         setTimeout(() => {
 
-            piece.remove();
+            lightning.classList.remove("flash");
 
-        }, 10000);
+        }, 150);
+
+
+        setTimeout(flash, 2000 + Math.random() * 5000);
+
+    }
+
+
+    flash();
+
+}
+
+
+// 9. CONFETTI EFFECT
+function createConfetti() {
+
+    const confettiContainer = document.querySelector(".confetti-container");
+
+    if (!confettiContainer) return;
+
+
+    confettiContainer.innerHTML = "";
+
+
+    for (let i = 0; i < 100; i++) {
+
+        const confetti = document.createElement("span");
+
+        confetti.classList.add("confetti");
+
+
+        confetti.style.left = Math.random() * 100 + "%";
+
+        confetti.style.animationDelay = Math.random() * 5 + "s";
+
+        confetti.style.animationDuration = 3 + Math.random() * 5 + "s";
+
+        confetti.style.backgroundColor =
+            `hsl(${Math.random() * 360}, 100%, 60%)`;
+
+
+        confettiContainer.appendChild(confetti);
 
     }
 
 }
 
 
-// ==========================================
-// 7. DIGITAL CELEBRATION SOUND EFFECTS
-// ==========================================
-
-let audioContext = null;
-
-let soundEnabled = true;
-
-
-function playBanger() {
-
-    if (!soundEnabled) return;
-
-    if (!audioContext) {
-
-        audioContext = new (
-            window.AudioContext ||
-            window.webkitAudioContext
-        )();
-
-    }
-
-    if (audioContext.state === "suspended") {
-
-        audioContext.resume();
-
-    }
-
-
-    // A short, synthetic celebratory pop.
-
-    const oscillator = audioContext.createOscillator();
-
-    const gain = audioContext.createGain();
-
-    oscillator.type = "sawtooth";
-
-    oscillator.frequency.setValueAtTime(
-        180,
-        audioContext.currentTime
-    );
-
-    oscillator.frequency.exponentialRampToValueAtTime(
-        45,
-        audioContext.currentTime + 0.18
-    );
-
-    gain.gain.setValueAtTime(
-        0.12,
-        audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        audioContext.currentTime + 0.2
-    );
-
-    oscillator.connect(gain);
-
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-
-    oscillator.stop(audioContext.currentTime + 0.2);
-
-}
-
-
-function celebrationSounds() {
-
-    if (!celebrationActive) return;
-
-    playBanger();
-
-    setTimeout(() => {
-
-        if (celebrationActive) {
-
-            playBanger();
-
-        }
-
-    }, 700);
-
-}
-
-
-// ==========================================
-// 8. START CELEBRATION
-// ==========================================
-
+// 10. START CELEBRATION
 function startCelebration() {
 
     celebrationActive = true;
@@ -653,10 +520,10 @@ function startCelebration() {
 
     createConfetti();
 
-    celebrationSounds();
+    startFireworksSound();
 
-    // Opening fireworks burst.
 
+    // Initial fireworks burst
     for (let i = 0; i < 8; i++) {
 
         setTimeout(() => {
@@ -674,46 +541,125 @@ function startCelebration() {
 }
 
 
-// ==========================================
-// 9. SOUND CONTROL
-// ==========================================
+// 11. REVEAL PERSONALIZED NEW YEAR WISH
+function revealWish() {
 
-soundButton.addEventListener("click", function() {
+    const name = nameInput.value.trim();
 
-    soundEnabled = !soundEnabled;
 
-    soundButton.textContent = soundEnabled
-        ? "🔊 SOUND ON"
-        : "🔇 SOUND OFF";
+    if (name === "") {
+
+        alert("Please enter your first name to continue!");
+
+        nameInput.focus();
+
+        return;
+
+    }
+
+
+    const firstLetter = name.charAt(0).toUpperCase();
+
+    const selectedWish = wishes[firstLetter];
+
+
+    if (!selectedWish) {
+
+        alert("Please enter a valid name.");
+
+        return;
+
+    }
+
+
+    // Display visitor's name and personalized greeting
+    visitorGreeting.textContent =
+        name.toUpperCase() + "! " + selectedWish.greeting;
+
+
+    wishTitle.textContent = selectedWish.title;
+
+    wishMessage.textContent = selectedWish.message;
+
+
+    // Switch screens
+    welcomeScreen.classList.remove("active");
+
+    celebrationScreen.classList.add("active");
+
+
+    startCelebration();
+
+}
+
+
+// Reveal button
+revealButton.addEventListener("click", revealWish);
+
+
+// Allow Enter key to reveal wish
+nameInput.addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+
+        revealWish();
+
+    }
 
 });
 
 
-// ==========================================
-// 10. ANIMATED STARS
-// ==========================================
+// 12. REPLAY BUTTON
+replayButton.addEventListener("click", function() {
 
+    celebrationActive = false;
+
+    stopFireworksSound();
+
+
+    fireworks = [];
+
+    particles = [];
+
+
+    welcomeScreen.classList.add("active");
+
+    celebrationScreen.classList.remove("active");
+
+
+    nameInput.value = "";
+
+    nameInput.focus();
+
+});
+
+
+// 13. CREATE BACKGROUND STARS
 function createStars() {
 
-    const container = document.getElementById("stars");
+    const starsContainer = document.querySelector(".stars");
+
+    if (!starsContainer) return;
+
+
+    starsContainer.innerHTML = "";
+
 
     for (let i = 0; i < 100; i++) {
 
-        const star = document.createElement("div");
+        const star = document.createElement("span");
 
-        star.className = "star";
+        star.classList.add("star");
+
 
         star.style.left = Math.random() * 100 + "%";
 
         star.style.top = Math.random() * 100 + "%";
 
-        star.style.width = Math.random() * 3 + 1 + "px";
-
-        star.style.height = star.style.width;
-
         star.style.animationDelay = Math.random() * 3 + "s";
 
-        container.appendChild(star);
+
+        starsContainer.appendChild(star);
 
     }
 
@@ -722,34 +668,5 @@ function createStars() {
 createStars();
 
 
-// ==========================================
-// 11. START AGAIN
-// ==========================================
-
-againButton.addEventListener("click", function() {
-
-    celebrationActive = false;
-
-    clearTimeout(lightningTimer);
-
-    celebrationScreen.classList.remove("active");
-
-    welcomeScreen.classList.add("active");
-
-    visitorName.value = "";
-
-    errorMessage.textContent = "";
-
-    wishTitle.textContent = "";
-
-    wishMessage.textContent = "";
-
-    visitorName.focus();
-
-    fireworks = [];
-
-    particles = [];
-
-    document.getElementById("confetti").innerHTML = "";
-
-});
+// 14. INITIAL SOUND BUTTON TEXT
+soundButton.textContent = "🔊 SOUND ON";
